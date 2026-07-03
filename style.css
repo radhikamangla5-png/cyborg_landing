@@ -1,0 +1,326 @@
+/* ---------- RESET & BASE ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0a0f;
+    color: #e0e0e0;
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ---------- THE CYBORG HUD GRID OVERLAY ---------- */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        repeating-linear-gradient(90deg, 
+            rgba(0, 243, 255, 0.03) 0px, 
+            rgba(0, 243, 255, 0.03) 1px, 
+            transparent 1px, 
+            transparent 50px),
+        repeating-linear-gradient(0deg, 
+            rgba(255, 0, 229, 0.03) 0px, 
+            rgba(255, 0, 229, 0.03) 1px, 
+            transparent 1px, 
+            transparent 50px);
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* ---------- NAVIGATION ---------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 10, 15, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 243, 255, 0.3);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #00f3ff;
+    text-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+}
+
+.logo span {
+    color: #ff00e5;
+    text-shadow: 0 0 20px rgba(255, 0, 229, 0.5);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #b0b0b0;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 600;
+    transition: 0.3s;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: #00f3ff;
+    box-shadow: 0 0 15px #00f3ff;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ffffff;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* ---------- HERO SECTION ---------- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 80px;
+    margin-top: 60px;
+    position: relative;
+}
+
+.hero-content h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 4.5rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 .highlight {
+    color: #00f3ff;
+    text-shadow: 0 0 30px rgba(0, 243, 255, 0.7), 0 0 60px rgba(0, 243, 255, 0.3);
+}
+
+.hero-content p {
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: #a0a0b0;
+    margin-bottom: 40px;
+    min-height: 60px; /* Prevents layout shift during typing */
+}
+
+/* ---------- THE GLOWING CTA BUTTON ---------- */
+.cta-button {
+    padding: 15px 40px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    background: transparent;
+    color: #00f3ff;
+    border: 2px solid #00f3ff;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.4s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+}
+
+.cta-button:hover {
+    background: #00f3ff;
+    color: #0a0a0f;
+    box-shadow: 0 0 40px rgba(0, 243, 255, 0.8);
+    transform: scale(1.05);
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 10px rgba(0, 243, 255, 0.3); }
+    50% { box-shadow: 0 0 40px rgba(0, 243, 255, 0.9), 0 0 80px rgba(255, 0, 229, 0.3); }
+    100% { box-shadow: 0 0 10px rgba(0, 243, 255, 0.3); }
+}
+
+.cta-button {
+    animation: pulseGlow 2s infinite;
+}
+
+/* Decorative cyborg circle */
+.hero-image {
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ff00e5, #00f3ff);
+    box-shadow: 0 0 150px rgba(0, 243, 255, 0.4);
+    position: relative;
+    flex-shrink: 0;
+}
+
+.hero-image::after {
+    content: '⚙️';
+    font-size: 120px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: spin 20s linear infinite;
+    filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.5));
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ---------- FEATURES CARDS ---------- */
+.features {
+    padding: 80px 50px;
+    text-align: center;
+    background: linear-gradient(180deg, #0a0a0f, #111118);
+    border-top: 1px solid rgba(255, 0, 229, 0.2);
+}
+
+.features h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    margin-bottom: 60px;
+}
+
+.features h2 .highlight {
+    color: #ff00e5;
+    text-shadow: 0 0 30px rgba(255, 0, 229, 0.5);
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    border-radius: 20px;
+    padding: 40px 30px;
+    width: 280px;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-20px);
+    border-color: #ff00e5;
+    box-shadow: 0 20px 60px rgba(255, 0, 229, 0.2);
+}
+
+.card-icon {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4rem;
+    color: #00f3ff;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #a0a0b0;
+    line-height: 1.6;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid rgba(0, 243, 255, 0.1);
+    color: #555;
+    font-size: 0.9rem;
+}
+
+/* ---------- RESPONSIVE DESIGN ---------- */
+@media (max-width: 900px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.8rem;
+    }
+    
+    .hero-image {
+        width: 200px;
+        height: 200px;
+        margin-top: 40px;
+    }
+    
+    .hero-image::after {
+        font-size: 70px;
+    }
+    
+    .navbar {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .nav-links {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+    }
+    
+    .cta-button {
+        padding: 12px 25px;
+        font-size: 0.9rem;
+    }
+    
+    .features h2 {
+        font-size: 2rem;
+    }
+    
+    .card {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .navbar {
+        padding: 10px 15px;
+    }
+    
+    .logo {
+        font-size: 1.3rem;
+    }
+}
